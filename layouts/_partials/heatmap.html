@@ -32,15 +32,17 @@
     {{- end -}}
 {{- end -}}
 
-{{- /* 统计窗口描述：27 周 ≈ 近半年，53 周 ≈ 过去一年 */ -}}
+{{- /* 统计窗口描述：13 周 ≈ 近三个月，27 周 ≈ 近半年，53 周 ≈ 过去一年 */ -}}
 {{- $rangeText := "" -}}
 {{- if $isZh -}}
     {{- if ge $weeks 40 -}}{{ $rangeText = printf "过去一年 %d 篇" $total -}}
-    {{- else -}}{{ $rangeText = printf "近半年 %d 篇" $total -}}
+    {{- else if ge $weeks 20 -}}{{ $rangeText = printf "近半年 %d 篇" $total -}}
+    {{- else -}}{{ $rangeText = printf "近三个月 %d 篇" $total -}}
     {{- end -}}
 {{- else -}}
     {{- if ge $weeks 40 -}}{{ $rangeText = printf "%d post%s in the past year" $total (cond (ne $total 1) "s" "") -}}
-    {{- else -}}{{ $rangeText = printf "%d post%s in the last 6 months" $total (cond (ne $total 1) "s" "") -}}
+    {{- else if ge $weeks 20 -}}{{ $rangeText = printf "%d post%s in the last 6 months" $total (cond (ne $total 1) "s" "") -}}
+    {{- else -}}{{ $rangeText = printf "%d post%s in the last 3 months" $total (cond (ne $total 1) "s" "") -}}
     {{- end -}}
 {{- end -}}
 
