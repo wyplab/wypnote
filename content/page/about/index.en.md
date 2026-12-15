@@ -11,7 +11,7 @@ menu:
 
 ## About
 
-wangyipeng, a graduate student. I enjoy tinkering with technology and writing down things worth remembering.
+wangyipeng, M.S. from Dali University, now preparing for a career in Embodied AI. I enjoy tinkering with technology and writing down things worth remembering.
 
 ## What I Write Here
 

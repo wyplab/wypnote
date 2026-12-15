@@ -12,8 +12,8 @@
 
     [zh.params]
         description = "记录技术与学习"
-        profileTagline = "Let's get stronger together"
-        profileBio = "研究生在读，平时喜欢折腾技术，也喜欢把值得记的东西写下来。"
+        profileTagline = "Learn together, rise above emotions, grow stronger"
+        profileBio = "Recently graduated with a Master's degree, now preparing for a career in Embodied AI. I enjoy tinkering with technology and writing down things worth remembering."
 
         # 首页板块分组（section 为空时自动隐藏）
         [zh.params.homeSections]
@@ -31,8 +31,8 @@
 
     [en.params]
         description = "Notes on tech and study"
-        profileTagline = "Let's get stronger together"
-        profileBio = "A graduate student who enjoys tinkering with technology and writing down things worth remembering."
+        profileTagline = "Learn together, rise above emotions, grow stronger"
+        profileBio = "Recently graduated with a Master's degree, now preparing for a career in Embodied AI. I enjoy tinkering with technology and writing down things worth remembering."
 
         [en.params.homeSections]
             groups = [
