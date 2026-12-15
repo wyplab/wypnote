@@ -111,3 +111,12 @@
         <span>{{ if $isZh }}多{{ else }}More{{ end }}</span>
     </div>
 </section>
+
+{{- /* 渲染周数超过可视窗口时，默认滚动到最新月份 */ -}}
+<script>
+    (function () {
+        document.querySelectorAll(".heatmap-card .heatmap-body").forEach(function (b) {
+            b.scrollLeft = b.scrollWidth;
+        });
+    })();
+</script>

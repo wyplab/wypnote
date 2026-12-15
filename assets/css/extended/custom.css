@@ -189,9 +189,9 @@
     }
 }
 
-/* 侧栏位的热力图：近三个月 13 周，紧凑小部件，sticky 跟随滚动 */
+/* 侧栏位的热力图：渲染近半年 27 周，可视窗口默认显示最近三个月，可横向滑动查看更早月份 */
 .home-heatmap .heatmap-card {
-    --heatmap-cell-size: 13px;
+    --heatmap-cell-size: 15px;
     --heatmap-cell-gap: 2px;
     padding: 14px;
     margin-bottom: 0;
@@ -235,6 +235,21 @@
     gap: 8px;
     overflow-x: auto;
     padding-bottom: 4px;
+}
+
+/* 侧栏热力图：细滚动条，既不突兀又保留滑动查看能力 */
+.home-heatmap .heatmap-body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.home-heatmap .heatmap-body::-webkit-scrollbar {
+    height: 6px;
+}
+
+.home-heatmap .heatmap-body::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
 }
 
 .heatmap-weekdays {
@@ -335,10 +350,9 @@
     margin-top: var(--content-gap);
 }
 
-/* ---------- 5. 窄屏热力图格子重置（放在文件末尾以覆盖上方 13px 规则） ---------- */
+/* ---------- 5. 窄屏：热力图保持同一窗口尺寸（可滑动） ---------- */
 @media (max-width: 900px) {
     .home-heatmap .heatmap-card {
-        --heatmap-cell-size: 12px;
-        --heatmap-cell-gap: 2px;
+        padding: 12px;
     }
 }
