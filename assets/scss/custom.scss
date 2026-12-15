@@ -11,20 +11,21 @@
     --heatmap-cell-gap: 2px;
     --heatmap-month-height: 18px;
 
-    --heatmap-level-0: #e6f4ea;
-    --heatmap-level-1: #9be9a8;
-    --heatmap-level-2: #40c463;
-    --heatmap-level-3: #30a14e;
-    --heatmap-level-4: #216e39;
+    /* 力扣风格：空格子浅灰，有文章的格子从浅绿到深绿 */
+    --heatmap-level-0: #f0f0f0;
+    --heatmap-level-1: #d7ecd4;
+    --heatmap-level-2: #83cb83;
+    --heatmap-level-3: #3aa93a;
+    --heatmap-level-4: #1e7e1e;
 }
 
-/* 深色模式：暗底 → 亮绿的渐变，保证可读性 */
+/* 深色模式：空格子暗灰，绿色从深到亮，保证可读性 */
 [data-scheme="dark"] .heatmap-card {
-    --heatmap-level-0: rgba(57, 211, 83, 0.08);
-    --heatmap-level-1: #0e4429;
-    --heatmap-level-2: #006d32;
-    --heatmap-level-3: #26a641;
-    --heatmap-level-4: #39d353;
+    --heatmap-level-0: rgba(255, 255, 255, 0.08);
+    --heatmap-level-1: #2d6a35;
+    --heatmap-level-2: #3f9d4d;
+    --heatmap-level-3: #26c851;
+    --heatmap-level-4: #4ee873;
 }
 
 .heatmap-header {
@@ -110,7 +111,7 @@
 .heatmap-cell {
     width: var(--heatmap-cell-size);
     height: var(--heatmap-cell-size);
-    border-radius: 2px;
+    border-radius: 3px;
     background-color: var(--heatmap-level-0);
     transition: transform 0.15s ease;
 
