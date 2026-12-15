@@ -21,7 +21,13 @@
 
 <section class="heatmap-card{{ if $isZh }} is-zh{{ end }}">
     <div class="heatmap-header">
-        <div class="widget-icon">{{ partial "helper/icon" "date" }}</div>
+        <span class="heatmap-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/>
+                <path d="M8 4v3m8 -3v3m-12 6h16"/>
+            </svg>
+        </span>
         <h2 class="heatmap-title">{{ if $isZh }}更新热力图{{ else }}Contribution Heatmap{{ end }}</h2>
         <span class="heatmap-total">
             {{- if $isZh -}}过去一年 {{ $total }} 篇{{- else -}}{{ $total }} post{{ if ne $total 1 }}s{{ end }} in the past year{{- end -}}

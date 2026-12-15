@@ -1,6 +1,6 @@
 baseURL = "https://wyplab.github.io/wypnote/"
 title = "wypnote"
-theme = "hugo-theme-stack"
+theme = "PaperMod"
 
 # 默认语言：中文放在根路径，英文在 /en/ 下
 defaultContentLanguage = "zh"
@@ -10,6 +10,7 @@ defaultContentLanguageInSubdir = false
 hasCJKLanguage = true
 enableRobotsTXT = true
 timeZone = "Asia/Shanghai"
+
 
 [pagination]
     pagerSize = 10
@@ -21,3 +22,7 @@ timeZone = "Asia/Shanghai"
 [taxonomies]
     category = "categories"
     tag = "tags"
+
+# 搜索功能需要 home 的 JSON 输出（PaperMod 约定）
+[outputs]
+    home = ["HTML", "RSS", "JSON"]

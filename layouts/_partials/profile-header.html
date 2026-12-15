@@ -1,0 +1,27 @@
+{{- /* 首页个人信息头：头像 + 博客名 + 签名 + 社交链接 */ -}}
+<section class="profile-header">
+    {{- $avatar := site.Params.avatar | default "img/avatar.png" -}}
+    {{- with resources.Get $avatar -}}
+    <img class="profile-avatar" src="{{ .RelPermalink }}" alt="avatar" width="72" height="72" loading="eager">
+    {{- end -}}
+
+    <h1 class="profile-name">{{ site.Title }}</h1>
+
+    {{- with site.Params.profileTagline -}}
+    <p class="profile-tagline">{{ . }}</p>
+    {{- end -}}
+
+    {{- with site.Params.profileLinks -}}
+    <div class="profile-social">
+        {{- range . -}}
+        {{- $icon := resources.Get .icon -}}
+        {{- if $icon -}}
+        <a href="{{ .url }}" {{ if hasPrefix .url "http" }}target="_blank" rel="noopener noreferrer"{{ end }}
+            aria-label="{{ .name }}" title="{{ .name }}">
+            {{ $icon.Content | safeHTML }}
+        </a>
+        {{- end -}}
+        {{- end -}}
+    </div>
+    {{- end -}}
+</section>

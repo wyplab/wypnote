@@ -1,0 +1,36 @@
+{{- define "main" -}}
+
+{{- partial "profile-header.html" . -}}
+
+{{- partial "heatmap.html" . -}}
+
+{{- /* 首页板块分组：按 languages.toml 的 homeSections.groups 渲染，空板块自动隐藏 */ -}}
+<div class="home-groups">
+    {{- range site.Params.homeSections.groups -}}
+    {{- $section := site.GetPage (printf "/%s" .section) -}}
+    {{- $pages := slice -}}
+    {{- with $section -}}{{ $pages = .Pages }}{{- end -}}
+    {{- if gt (len $pages) 0 -}}
+    <section class="home-group">
+        <h2 class="home-group-title">{{ .title }}</h2>
+        <ul class="home-group-list">
+            {{- range first 8 $pages -}}
+            <li class="post-item">
+                {{- with .Date -}}
+                <span class="post-item-date">{{ .Format "2006-01-02" }}</span>
+                {{- end -}}
+                <a class="post-item-title" href="{{ .Permalink }}">{{ .Title }}</a>
+            </li>
+            {{- end -}}
+        </ul>
+        {{- if gt (len $pages) 8 -}}
+        <a class="home-group-more" href="{{ $section.Permalink }}">
+            {{- if eq site.Language.Lang "zh" }}更多 »{{ else }}More »{{ end -}}
+        </a>
+        {{- end -}}
+    </section>
+    {{- end -}}
+    {{- end -}}
+</div>
+
+{{- end -}}

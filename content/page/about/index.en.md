@@ -1,26 +1,22 @@
 ---
 title: About
-description: This is wangyipeng's blog, recording work, study, and life.
+description: This is wangyipeng's blog, notes on tech and study.
 date: 2026-10-22
 slug: about
 menu:
     main:
         name: About
-        weight: -90
-        params:
-            icon: user
+        weight: 40
 ---
 
-## Hi, I'm wangyipeng 👋
+## About
 
-A graduate student who enjoys tinkering with technology and writing down things worth remembering.
+wangyipeng, a graduate student. I enjoy tinkering with technology and writing down things worth remembering.
 
 ## What I Write Here
 
-- **Tech**: study notes, project write-ups, and lessons learned
-- **Life**: daily moments and random thoughts in the Murmurs section
-
-Work, study, and life — everything deserves a note.
+- **Tech Notes**: study notes, project write-ups, and lessons learned
+- **Projects**: things I have built and open-sourced
 
 ## Say Hi
 

@@ -1,49 +1,51 @@
+# ========= 顶层参数（必须是裸键，放在所有表之前） =========
+env = "production"
+author = "wangyipeng"
+defaultTheme = "auto"
+
+# 主内容分区（首页列表/热力图统计的来源）
 mainSections = ["post"]
-rssFullContent = true
-favicon = "img/avatar.png"
 
-[footer]
-    since = 2026
-    customText = ""
+# 文章页 / 列表页开关（PaperMod 参数）
+ShowReadingTime = true
+ShowWordCount = false
+ShowShareButtons = false
+ShowPostNavLinks = true
+ShowBreadCrumbs = false
+ShowCodeCopyButtons = true
+ShowToc = true
+TocOpen = false
+comments = true
 
-[sidebar]
-    compact = false
-    avatar = "img/avatar.png"
+# 头像（首页个人信息头使用）
+avatar = "img/avatar.png"
 
-[article]
-    headingAnchor = true
-    # 数学公式默认关闭；单篇文章在 front matter 写 math: true 即可启用 KaTeX
-    math = false
-    toc = true
-    readingTime = true
+# ========= 各子表 =========
 
-    [article.list]
-        showTags = true
+# 站点图标（GitHub Pages 项目子路径，需带 /wypnote 前缀）
+[assets]
+    favicon = "/wypnote/favicon-32x32.png"
+    favicon16x16 = "/wypnote/favicon-16x16.png"
+    favicon32x32 = "/wypnote/favicon-32x32.png"
+    apple_touch_icon = "/wypnote/apple-touch-icon.png"
 
-    [article.license]
-        enabled = false
+# 首页个人信息头的社交链接
+[[profileLinks]]
+    name = "GitHub"
+    url = "https://github.com/wyplab"
+    icon = "icons/github.svg"
 
-[widgets]
-    homepage = [
-        { type = "search" },
-        { type = "archives", params = { limit = 5 } },
-        { type = "categories", params = { limit = 10 } },
-        { type = "tag-cloud", params = { limit = 20 } },
-    ]
-    page = [
-        { type = "toc" },
-    ]
+[[profileLinks]]
+    name = "Bilibili"
+    url = "https://space.bilibili.com/1631881240"
+    icon = "icons/brand-bilibili.svg"
 
-[colorScheme]
-    toggle = true
-    default = "auto"
+[[profileLinks]]
+    name = "Email"
+    url = "mailto:1453323218@qq.com"
+    icon = "icons/mail.svg"
 
-[comments]
-    enabled = true
-    provider = "waline"
-
-[comments.waline]
+# Waline 评论（由 layouts/_partials/comments.html 渲染）
+[waline]
     serverURL = "https://waline-rho-ten.vercel.app"
-
-[cookies]
-    enabled = false
+    lang = "zh-CN"

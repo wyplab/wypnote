@@ -1,0 +1,19 @@
+{{- /* Waline 评论（PaperMod comments 钩子；serverURL 配置在 params.toml [waline]） */ -}}
+<link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+<div id="waline" class="waline-container"></div>
+<script type="module">
+    import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+
+    init({
+        el: '#waline',
+        serverURL: '{{ site.Params.waline.serverURL }}',
+        lang: '{{ if eq site.Language.Lang "zh" }}zh-CN{{ else }}en-US{{ end }}',
+        /* 跟随 PaperMod 的深色模式开关（html[data-theme]） */
+        dark: 'html[data-theme="dark"]',
+        emoji: ['//unpkg.com/@waline/emojis@1.2.0/weibo'],
+        search: false,
+        meta: ['nick', 'mail'],
+        requiredMeta: ['nick'],
+        wordLimit: 500,
+    });
+</script>
