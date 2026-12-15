@@ -11,12 +11,17 @@ menu:
             icon: user
 ---
 
-## About
+## Hi, I'm wangyipeng 👋
 
-This is wangyipeng's blog, recording work, study, and life.
+A graduate student who enjoys tinkering with technology and writing down things worth remembering.
 
-## About This Blog
+## What I Write Here
 
-Built with [Hugo](https://gohugo.io/) and the [Stack](https://github.com/CaiJimmy/hugo-theme-stack) theme, deployed on GitHub Pages.
+- **Tech**: study notes, project write-ups, and lessons learned
+- **Life**: daily moments and random thoughts in the Murmurs section
 
-Everything here is my personal understanding — corrections and discussion are always welcome.
+Work, study, and life — everything deserves a note.
+
+## Say Hi
+
+Everything here is my personal understanding. Comments and corrections are always welcome.
