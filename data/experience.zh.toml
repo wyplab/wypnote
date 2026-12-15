@@ -1,0 +1,11 @@
+# 首页「经历」板块（中文）——按时间倒序填写
+# period：时间段；title：学校/职位（加粗显示）；detail：院系/说明（可多行 detail 也只显示一行，多条目请多条 [[entries]]）
+[[entries]]
+period = "现在"
+title = "硕士研究生在读"
+detail = "计算机方向"
+
+[[entries]]
+period = "本科"
+title = "工学学士"
+detail = "计算机科学与技术"

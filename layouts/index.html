@@ -10,6 +10,48 @@
     </div>
 </div>
 
+{{- /* 动态 + 经历：数据在 data/updates.*.toml 与 data/experience.*.toml，为空时自动隐藏 */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $updates := index hugo.Data (printf "updates.%s" $lang) -}}
+{{- $experience := index hugo.Data (printf "experience.%s" $lang) -}}
+{{- $hasUpdates := and $updates (gt (len $updates.entries) 0) -}}
+{{- $hasExp := and $experience (gt (len $experience.entries) 0) -}}
+
+{{- if or $hasUpdates $hasExp -}}
+<div class="home-info-grid">
+    {{- with $updates -}}
+    <section class="home-group home-updates">
+        <h2 class="home-group-title">Updates</h2>
+        <ul class="updates-list">
+            {{- range first 6 .entries -}}
+            <li class="update-item">
+                <span class="update-date">{{ .date }}</span>
+                <span class="update-text">{{ .text | markdownify }}</span>
+            </li>
+            {{- end -}}
+        </ul>
+    </section>
+    {{- end -}}
+
+    {{- with $experience -}}
+    <section class="home-group home-experience">
+        <h2 class="home-group-title">Experience</h2>
+        <ul class="exp-list">
+            {{- range first 6 .entries -}}
+            <li class="exp-item">
+                <span class="exp-period">{{ .period }}</span>
+                <span class="exp-title">{{ .title }}</span>
+                {{- with .detail -}}
+                <span class="exp-detail">{{ . }}</span>
+                {{- end -}}
+            </li>
+            {{- end -}}
+        </ul>
+    </section>
+    {{- end -}}
+</div>
+{{- end -}}
+
 {{- /* 首页板块分组：按 languages.toml 的 homeSections.groups 渲染，空板块自动隐藏 */ -}}
 <div class="home-groups">
     {{- range site.Params.homeSections.groups -}}

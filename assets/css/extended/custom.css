@@ -149,6 +149,79 @@
     color: var(--primary);
 }
 
+/* ---------- 2.1 动态 + 经历双栏（参考学术主页布局） ---------- */
+
+.home-info-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px 40px;
+    margin-bottom: var(--content-gap);
+}
+
+/* 窄屏单栏 */
+@media (max-width: 900px) {
+    .home-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.updates-list,
+.exp-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.update-item {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 8px 0;
+}
+
+.update-date {
+    flex: 0 0 76px;
+    color: var(--secondary);
+    font-size: 0.82rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: nowrap;
+}
+
+.update-text {
+    color: var(--primary);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.update-text a {
+    color: var(--primary);
+}
+
+.exp-item {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+}
+
+.exp-period {
+    color: var(--secondary);
+    font-size: 0.82rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.exp-title {
+    margin-top: 2px;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.exp-detail {
+    margin-top: 2px;
+    color: var(--secondary);
+    font-size: 0.88rem;
+}
+
 /* ---------- 3. 更新热力图（力扣配色） ---------- */
 
 .heatmap-card {
@@ -340,7 +413,42 @@
     }
 }
 
-/* ---------- 4. Waline 评论容器 ---------- */
+/* ---------- 4. 页脚：左版权 + 右 Back to top ---------- */
+
+/* 内容不足一屏时页脚也贴在底部 */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* flex 列布局下 margin:auto 的子元素不会自动拉伸，需显式撑满 */
+body > .main,
+body > .footer {
+    width: 100%;
+}
+
+body .main {
+    flex: 1;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+}
+
+.footer .footer-top-link {
+    text-decoration: none;
+}
+
+.footer .footer-top-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- 5. Waline 评论容器 ---------- */
 
 .waline-container {
     background: var(--entry);
@@ -350,7 +458,7 @@
     margin-top: var(--content-gap);
 }
 
-/* ---------- 5. 窄屏：热力图保持同一窗口尺寸（可滑动） ---------- */
+/* ---------- 6. 窄屏：热力图保持同一窗口尺寸（可滑动） ---------- */
 @media (max-width: 900px) {
     .home-heatmap .heatmap-card {
         padding: 12px;

@@ -1,0 +1,8 @@
+# Homepage "Updates" section (English) — newest first; text supports [text](link) Markdown
+[[entries]]
+date = "Dec 2026"
+text = "Blog redesign: migrated to a minimal theme, added a contribution heatmap and comments"
+
+[[entries]]
+date = "Oct 2026"
+text = "Blog is live — first post [Hello, wypnote](/en/p/hello-wypnote/)"
