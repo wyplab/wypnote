@@ -1,9 +1,8 @@
-# 首页「动态」板块（中文）——按时间倒序填写，date 建议用 "2026年12月" 或 "2026-12"
-# text 支持 [文字](链接) 的 Markdown 格式
+# 首页「Updates」板块（全英文）——按时间倒序，text 支持 [文字](链接) Markdown
 [[entries]]
-date = "2026年12月"
-text = "博客改版：迁移到极简主题，新增热力图与评论系统"
+date = "Dec 2026"
+text = "Blog redesign: migrated to a minimal theme, added a contribution heatmap and comments"
 
 [[entries]]
-date = "2026年10月"
-text = "博客开张，发布第一篇文章 [你好，wypnote](/p/hello-wypnote/)"
+date = "Oct 2026"
+text = "Blog is live — first post [Hello, wypnote](/p/hello-wypnote/)"
