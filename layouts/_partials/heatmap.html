@@ -1,21 +1,46 @@
-{{- $isZh := eq .Site.Language.Lang "zh" -}}
+{{- /* 更新热力图。
+     用法：{{ partial "heatmap.html" (dict "ctx" . "weeks" 27) }}
+     weeks：显示的周数，默认 53（一年）；27 ≈ 近半年。
+     上下文参数兼容直接传页面上下文（此时按 53 周渲染）。 */ -}}
+
+{{- $ctx := . -}}
+{{- $weeks := 53 -}}
+{{- if reflect.IsMap . -}}
+    {{- $ctx = .ctx -}}
+    {{- $weeks = .weeks | default 53 -}}
+{{- end -}}
+
+{{- $isZh := eq $ctx.Site.Language.Lang "zh" -}}
 
 {{- /* 统计主内容区的文章（按发布日期） */ -}}
-{{- $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections -}}
+{{- $pages := where $ctx.Site.RegularPages "Type" "in" $ctx.Site.Params.mainSections -}}
 {{- $counts := newScratch -}}
 {{- range $pages -}}
     {{- $counts.Add (.Date.Format "2006-01-02") 1 -}}
 {{- end -}}
 
-{{- /* 最近 53 周，从周日开始对齐 */ -}}
+{{- /* 最近 N 周，从周日开始对齐 */ -}}
 {{- $today := now -}}
-{{- $start := $today.AddDate 0 0 -364 -}}
+{{- $start := $today.AddDate 0 0 (sub 1 (mul $weeks 7)) -}}
 {{- $start = $start.AddDate 0 0 (sub 0 (int $start.Weekday)) -}}
+{{- $lastWeek := sub $weeks 1 -}}
 
 {{- $total := 0 -}}
 {{- range $pages -}}
     {{- if and (ge .Date.Unix $start.Unix) (le .Date.Unix $today.Unix) -}}
         {{- $total = add $total 1 -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* 统计窗口描述：27 周 ≈ 近半年，53 周 ≈ 过去一年 */ -}}
+{{- $rangeText := "" -}}
+{{- if $isZh -}}
+    {{- if ge $weeks 40 -}}{{ $rangeText = printf "过去一年 %d 篇" $total -}}
+    {{- else -}}{{ $rangeText = printf "近半年 %d 篇" $total -}}
+    {{- end -}}
+{{- else -}}
+    {{- if ge $weeks 40 -}}{{ $rangeText = printf "%d post%s in the past year" $total (cond (ne $total 1) "s" "") -}}
+    {{- else -}}{{ $rangeText = printf "%d post%s in the last 6 months" $total (cond (ne $total 1) "s" "") -}}
     {{- end -}}
 {{- end -}}
 
@@ -29,9 +54,7 @@
             </svg>
         </span>
         <h2 class="heatmap-title">{{ if $isZh }}更新热力图{{ else }}Contribution Heatmap{{ end }}</h2>
-        <span class="heatmap-total">
-            {{- if $isZh -}}过去一年 {{ $total }} 篇{{- else -}}{{ $total }} post{{ if ne $total 1 }}s{{ end }} in the past year{{- end -}}
-        </span>
+        <span class="heatmap-total">{{ $rangeText }}</span>
     </div>
 
     <div class="heatmap-body">
@@ -42,9 +65,9 @@
         </div>
 
         <div class="heatmap-scroll">
-            <div class="heatmap-months" aria-hidden="true">
+            <div class="heatmap-months" style="grid-template-columns: repeat({{ $weeks }}, var(--heatmap-cell-size))" aria-hidden="true">
                 {{- $prevMonth := 0 -}}
-                {{- range $w := seq 0 52 -}}
+                {{- range $w := seq 0 $lastWeek -}}
                     {{- $weekStart := $start.AddDate 0 0 (mul $w 7) -}}
                     {{- $month := int $weekStart.Month -}}
                     {{- if ne $month $prevMonth -}}
@@ -56,8 +79,8 @@
                 {{- end -}}
             </div>
 
-            <div class="heatmap-grid">
-                {{- range $w := seq 0 52 -}}
+            <div class="heatmap-grid" style="grid-template-columns: repeat({{ $weeks }}, var(--heatmap-cell-size))">
+                {{- range $w := seq 0 $lastWeek -}}
                     {{- range $d := seq 0 6 -}}
                         {{- $date := $start.AddDate 0 0 (add (mul $w 7) $d) -}}
                         {{- if gt $date.Unix $today.Unix -}}

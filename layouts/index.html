@@ -1,8 +1,14 @@
 {{- define "main" -}}
 
-{{- partial "profile-header.html" . -}}
-
-{{- partial "heatmap.html" . -}}
+{{- /* 首页主区：左侧个人介绍 + 右侧热力图（参考学术主页布局），窄屏自动上下堆叠 */ -}}
+<div class="home-hero">
+    <div class="home-intro">
+        {{- partial "profile-header.html" . -}}
+    </div>
+    <div class="home-heatmap">
+        {{- partial "heatmap.html" (dict "ctx" . "weeks" 27) -}}
+    </div>
+</div>
 
 {{- /* 首页板块分组：按 languages.toml 的 homeSections.groups 渲染，空板块自动隐藏 */ -}}
 <div class="home-groups">

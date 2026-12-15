@@ -6,7 +6,33 @@
    4. Waline 评论容器
    ========================================================= */
 
-/* ---------- 1. 个人信息头 ---------- */
+/* ---------- 1. 首页主区：左介绍 + 右热力图 ---------- */
+
+/* 首页（含 .home-hero 时）整体加宽，其他页面保持 720px */
+.main:has(.home-hero) {
+    max-width: 1000px;
+}
+
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 545px);
+    gap: 24px;
+    align-items: start;
+    margin-bottom: var(--content-gap);
+}
+
+.home-intro .profile-header {
+    margin-bottom: 0;
+}
+
+/* 窄屏：上下堆叠（热力图格子重置规则见文件末尾，需在其后覆盖） */
+@media (max-width: 900px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- 1.1 个人信息头 ---------- */
 
 .profile-header {
     text-align: center;
@@ -29,6 +55,14 @@
     margin: 4px 0 0;
     color: var(--secondary);
     font-size: 0.95rem;
+}
+
+.profile-bio {
+    margin: 10px auto 0;
+    max-width: min(34em, 92%);
+    color: var(--secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
 }
 
 .profile-social {
@@ -153,6 +187,14 @@
         --heatmap-level-3: #26c851;
         --heatmap-level-4: #4ee873;
     }
+}
+
+/* 侧栏位的热力图：近半年 27 周，格子放大填满右栏 */
+.home-heatmap .heatmap-card {
+    --heatmap-cell-size: 13px;
+    --heatmap-cell-gap: 3px;
+    padding: 14px;
+    margin-bottom: 0;
 }
 
 .heatmap-header {
@@ -289,4 +331,12 @@
     border-radius: var(--radius);
     padding: 16px;
     margin-top: var(--content-gap);
+}
+
+/* ---------- 5. 窄屏热力图格子重置（放在文件末尾以覆盖上方 13px 规则） ---------- */
+@media (max-width: 900px) {
+    .home-heatmap .heatmap-card {
+        --heatmap-cell-size: 8px;
+        --heatmap-cell-gap: 2px;
+    }
 }

@@ -11,6 +11,10 @@
     <p class="profile-tagline">{{ . }}</p>
     {{- end -}}
 
+    {{- with site.Params.profileBio -}}
+    <p class="profile-bio">{{ . }}</p>
+    {{- end -}}
+
     {{- with site.Params.profileLinks -}}
     <div class="profile-social">
         {{- range . -}}
