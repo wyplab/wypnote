@@ -11,11 +11,20 @@
     --heatmap-cell-gap: 2px;
     --heatmap-month-height: 18px;
 
-    --heatmap-level-0: color-mix(in srgb, var(--card-text-color-main) 8%, transparent);
-    --heatmap-level-1: color-mix(in srgb, var(--accent-color) 28%, transparent);
-    --heatmap-level-2: color-mix(in srgb, var(--accent-color) 52%, transparent);
-    --heatmap-level-3: color-mix(in srgb, var(--accent-color) 76%, transparent);
-    --heatmap-level-4: var(--accent-color);
+    --heatmap-level-0: #e6f4ea;
+    --heatmap-level-1: #9be9a8;
+    --heatmap-level-2: #40c463;
+    --heatmap-level-3: #30a14e;
+    --heatmap-level-4: #216e39;
+}
+
+/* 深色模式：暗底 → 亮绿的渐变，保证可读性 */
+[data-scheme="dark"] .heatmap-card {
+    --heatmap-level-0: rgba(57, 211, 83, 0.08);
+    --heatmap-level-1: #0e4429;
+    --heatmap-level-2: #006d32;
+    --heatmap-level-3: #26a641;
+    --heatmap-level-4: #39d353;
 }
 
 .heatmap-header {
